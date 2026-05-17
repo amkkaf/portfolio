@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Kafas | Performance Media Buyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #04080F;
+  --bg2:    #070D16;
+  --card:   #0A1020;
+  --card2:  #0F1628;
+  --blue:   #1E90FF;
+  --blue2:  #0066DD;
+  --blue3:  #60B4FF;
+  --gold:   #F5C842;
+  --gold2:  #E8A020;
+  --teal:   #00D4AA;
+  --text:   #EEF2F7;
+  --muted:  #5A6A7A;
+  --muted2: #3A4A5A;
+  --b1:     rgba(30,144,255,0.12);
+  --b2:     rgba(255,255,255,0.05);
+  --b3:     rgba(30,144,255,0.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur{width:10px;height:10px;background:var(--blue);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:screen;}
+.cur-ring{width:36px;height:36px;border:1.5px solid rgba(30,144,255,.45);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 64px;display:flex;align-items:center;justify-content:space-between;background:rgba(4,8,15,.88);backdrop-filter:blur(28px);border-bottom:1px solid var(--b1);}
+.nav-logo{font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px;letter-spacing:3px;background:linear-gradient(90deg,var(--blue),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:36px;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;cursor:none;}
+.nav-links a:hover{color:var(--blue3);}
+.nav-btn{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:10px 28px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:none;transition:all .3s;display:inline-block;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.nav-btn:hover{opacity:.85;transform:scale(1.03);}
+
+/* HERO */
+.hero{min-height:100vh;padding:130px 64px 80px;position:relative;overflow:hidden;display:flex;align-items:center;}
+.hero-bg{position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 700px 500px at 85% 40%,rgba(30,144,255,.07) 0%,transparent 65%),
+    radial-gradient(ellipse 500px 400px at 5% 85%,rgba(245,200,66,.04) 0%,transparent 60%),
+    radial-gradient(ellipse 300px 300px at 50% 10%,rgba(30,144,255,.04) 0%,transparent 70%);}
+.hero-lines{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(30,144,255,.03) 80px),repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(30,144,255,.03) 80px);}
+.orb{position:absolute;border-radius:50%;pointer-events:none;animation:float 9s ease-in-out infinite;}
+.orb1{width:380px;height:380px;top:-100px;right:10%;background:radial-gradient(circle,rgba(30,144,255,.07),transparent 70%);animation-delay:0s;}
+.orb2{width:220px;height:220px;bottom:5%;left:3%;background:radial-gradient(circle,rgba(245,200,66,.05),transparent 70%);animation-delay:-4s;}
+.orb3{width:160px;height:160px;top:35%;right:3%;background:radial-gradient(circle,rgba(0,212,170,.04),transparent 70%);animation-delay:-7s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-28px);}}
+
+.hero-inner{position:relative;z-index:2;display:flex;align-items:center;gap:72px;width:100%;}
+.hero-left{flex:1;}
+
+/* Badge */
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--b3);background:rgba(30,144,255,.07);padding:8px 18px;margin-bottom:32px;opacity:0;animation:fadeUp .7s ease forwards .1s;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.badge-txt{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue3);font-family:'Unbounded',sans-serif;font-weight:400;}
+
+/* Name */
+.hero-h1{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(42px,5.5vw,78px);line-height:.92;letter-spacing:-2.5px;margin-bottom:12px;opacity:0;animation:fadeUp .7s ease forwards .25s;}
+.hero-h1 .filled{color:var(--text);display:block;}
+.hero-h1 .blue-out{display:block;-webkit-text-stroke:1.5px var(--blue);color:transparent;}
+
+/* Role pills */
+.hero-roles{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;opacity:0;animation:fadeUp .7s ease forwards .4s;}
+.role-pill{background:rgba(30,144,255,.1);border:1px solid var(--b3);padding:6px 16px;font-size:11px;letter-spacing:2px;color:var(--blue3);font-family:'Unbounded',sans-serif;font-weight:400;text-transform:uppercase;}
+
+.hero-desc{font-size:16px;line-height:1.9;color:rgba(238,242,247,.65);max-width:530px;margin-bottom:44px;opacity:0;animation:fadeUp .7s ease forwards .55s;}
+.hero-desc strong{color:var(--blue3);font-weight:500;}
+.hero-desc .gold{color:var(--gold);}
+
+/* Stats bar */
+.hero-stats{display:inline-flex;gap:0;margin-bottom:48px;opacity:0;animation:fadeUp .7s ease forwards .7s;border:1px solid var(--b1);background:rgba(10,16,32,.6);}
+.h-stat{padding:22px 38px;border-right:1px solid var(--b1);text-align:center;}
+.h-stat:last-child{border-right:none;}
+.h-stat-val{font-family:'Unbounded',sans-serif;font-weight:700;font-size:26px;line-height:1;display:block;background:linear-gradient(135deg,var(--blue3),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.h-stat-val.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.h-stat-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:5px;display:block;}
+
+/* CTAs */
+.hero-ctas{display:flex;gap:14px;opacity:0;animation:fadeUp .7s ease forwards .85s;}
+.cta-main{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:15px 42px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:none;transition:all .3s;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);display:inline-block;box-shadow:0 0 0 rgba(30,144,255,0);}
+.cta-main:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(30,144,255,.3);}
+.cta-sec{background:transparent;color:var(--text);padding:15px 36px;border:1px solid var(--b1);font-family:'Unbounded',sans-serif;font-weight:400;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:none;transition:all .3s;display:inline-block;}
+.cta-sec:hover{border-color:var(--blue);color:var(--blue3);}
+
+/* PHOTO */
+.hero-right{flex-shrink:0;position:relative;opacity:0;animation:fadeLeft .9s ease forwards .5s;}
+.photo-outer{position:relative;width:290px;}
+/* Decorative rings */
+.photo-ring{position:absolute;border-radius:50%;pointer-events:none;}
+.photo-ring1{width:360px;height:360px;top:-35px;left:-35px;border:1px solid rgba(30,144,255,.12);animation:spin 20s linear infinite;}
+.photo-ring2{width:420px;height:420px;top:-65px;left:-65px;border:1px solid rgba(30,144,255,.06);animation:spin 30s linear infinite reverse;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+/* Corner accents */
+.photo-corner{position:absolute;width:24px;height:24px;pointer-events:none;}
+.photo-corner.tl{top:-1px;left:-1px;border-top:2px solid var(--blue);border-left:2px solid var(--blue);}
+.photo-corner.tr{top:-1px;right:-1px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);}
+.photo-corner.bl{bottom:-1px;left:-1px;border-bottom:2px solid var(--gold);border-left:2px solid var(--gold);}
+.photo-corner.br{bottom:-1px;right:-1px;border-bottom:2px solid var(--blue);border-right:2px solid var(--blue);}
+
+.photo-frame{width:290px;height:350px;background:var(--card);border:1px solid var(--b1);overflow:hidden;position:relative;}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:contrast(1.05);}
+/* Placeholder when no image */
+.photo-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(135deg,var(--card),var(--card2));}
+.photo-placeholder-icon{font-size:56px;opacity:.3;}
+.photo-placeholder-txt{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-family:'Unbounded',sans-serif;text-align:center;padding:0 20px;line-height:1.8;}
+/* Replace instruction label */
+.photo-replace-hint{position:absolute;bottom:0;left:0;right:0;background:rgba(30,144,255,.85);backdrop-filter:blur(8px);padding:8px;text-align:center;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#fff;font-family:'Unbounded',sans-serif;}
+
+.photo-chip-bottom{position:absolute;bottom:-18px;left:0;right:0;display:flex;justify-content:space-between;}
+.pchip{padding:8px 14px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:9px;letter-spacing:2px;text-transform:uppercase;}
+.pchip.blue{background:var(--blue);color:#fff;}
+.pchip.gold{background:var(--gold);color:#000;}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(36px);}to{opacity:1;transform:translateX(0);}}
+
+/* ── TICKER ── */
+.ticker{background:linear-gradient(90deg,var(--blue2),var(--blue),var(--blue2));padding:13px 0;overflow:hidden;}
+.ticker-track{display:flex;gap:0;animation:ticker 28s linear infinite;width:max-content;}
+.ticker-item{display:flex;align-items:center;gap:16px;padding:0 36px;white-space:nowrap;font-family:'Unbounded',sans-serif;font-weight:700;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.9);}
+.tsep{color:rgba(255,255,255,.3);font-size:16px;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── SECTIONS ── */
+.sec{padding:110px 64px;}
+.sec-alt{background:var(--bg2);}
+.sec-head{margin-bottom:68px;}
+.sec-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.sec-num{font-family:'Unbounded',sans-serif;font-weight:700;font-size:10px;letter-spacing:4px;color:var(--blue);text-transform:uppercase;}
+.sec-line{flex:1;max-width:48px;height:1px;background:linear-gradient(90deg,var(--blue),transparent);}
+.sec-title{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(30px,3.5vw,50px);line-height:1.05;letter-spacing:-1.5px;}
+.sec-title .dim{color:var(--muted2);}
+.sec-sub{font-size:15px;color:var(--muted);line-height:1.8;max-width:500px;margin-top:12px;}
+
+/* ── ABOUT / CREDIBILITY STRIP ── */
+.cred-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:2px;}
+.cred-item{background:var(--card);padding:32px 28px;border-top:2px solid transparent;transition:border-color .3s;cursor:none;}
+.cred-item:hover{border-color:var(--blue);}
+.cred-icon{font-size:28px;margin-bottom:14px;}
+.cred-val{font-family:'Unbounded',sans-serif;font-weight:900;font-size:36px;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,var(--blue3),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.cred-val.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.cred-lbl{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6;}
+
+/* Summary bar */
+.summary-bar{background:linear-gradient(135deg,rgba(30,144,255,.08),rgba(30,144,255,.03));border:1px solid var(--b1);border-left:3px solid var(--blue);padding:32px 40px;margin-top:2px;display:flex;gap:60px;align-items:center;}
+.sum-text{flex:1;font-size:15px;line-height:1.9;color:rgba(238,242,247,.75);}
+.sum-text strong{color:var(--blue3);font-weight:500;}
+.sum-text .g{color:var(--gold);}
+.sum-tags{display:flex;flex-direction:column;gap:8px;flex-shrink:0;}
+.sum-tag{background:rgba(30,144,255,.1);border:1px solid var(--b3);padding:7px 16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue3);font-family:'Unbounded',sans-serif;white-space:nowrap;}
+
+/* ── RESULTS ── */
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+
+.rcard{background:var(--card);position:relative;overflow:hidden;cursor:none;transition:all .4s;display:flex;flex-direction:column;}
+.rcard:hover{background:var(--card2);transform:translateY(-5px);box-shadow:0 28px 64px rgba(0,0,0,.6),0 0 0 1px var(--b3);}
+.rcard-top-bar{height:2px;background:linear-gradient(90deg,var(--blue),var(--blue3),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.rcard.active .rcard-top-bar,.rcard:hover .rcard-top-bar{transform:scaleX(1);}
+
+/* Screenshot */
+.rcard-img{position:relative;overflow:hidden;height:188px;background:var(--bg);border-bottom:1px solid var(--b2);}
+.rcard-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s;filter:brightness(.78) contrast(1.1) saturate(.9);}
+.rcard:hover .rcard-img img{transform:scale(1.05);filter:brightness(.95) contrast(1.1) saturate(1);}
+.rcard-img-fade{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(10,16,32,.97) 100%);}
+/* Platform badge */
+.img-pill{position:absolute;bottom:12px;left:12px;background:rgba(4,8,15,.9);border:1px solid var(--b3);backdrop-filter:blur(10px);padding:5px 12px;display:flex;align-items:center;gap:7px;}
+.ip-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);flex-shrink:0;animation:blink 2s infinite;}
+.ip-txt{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--blue3);font-family:'Unbounded',sans-serif;}
+/* Big KPI floating */
+.img-kpi{position:absolute;top:10px;right:12px;text-align:right;line-height:1;}
+.img-kpi-val{font-family:'Unbounded',sans-serif;font-weight:900;font-size:28px;color:#fff;text-shadow:0 2px 20px rgba(30,144,255,.5);}
+.img-kpi-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:2px;display:block;}
+
+/* Body */
+.rcard-body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column;}
+.rcard-cat{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.rcat-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;font-family:'Unbounded',sans-serif;font-weight:400;border:1px solid var(--b3);color:var(--blue3);}
+.rcat-tag.gold-t{border-color:rgba(245,200,66,.3);color:var(--gold);}
+.rcat-ind{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.rcard-title{font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;line-height:1.5;color:var(--text);margin-bottom:14px;}
+/* Win box */
+.win-box{background:rgba(30,144,255,.06);border-left:2px solid var(--blue);padding:11px 14px;margin-bottom:16px;font-size:12px;line-height:1.75;color:rgba(238,242,247,.75);}
+.win-box strong{color:var(--blue3);}
+/* Metrics grid */
+.mets{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(30,144,255,.08);margin-bottom:14px;}
+.met{background:var(--card);padding:11px 8px;text-align:center;}
+.met-v{font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;color:var(--blue3);line-height:1;}
+.met-v.g{color:var(--gold);}
+.met-v.w{color:var(--text);}
+.met-k{font-size:9px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:4px;}
+.rcard-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--b2);font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.rcard-foot::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+
+/* ── SKILLS ── */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.sk-group{margin-bottom:34px;}
+.sk-title{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);font-family:'Unbounded',sans-serif;font-weight:400;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.sk-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--b3),transparent);}
+.sk-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{background:var(--card);border:1px solid var(--b2);padding:9px 16px;font-size:12px;color:rgba(238,242,247,.75);cursor:none;transition:all .3s;}
+.pill:hover{border-color:var(--blue);color:var(--blue3);background:rgba(30,144,255,.06);}
+
+/* Big numbers panel */
+.big-panel{background:var(--card);border:1px solid var(--b1);overflow:hidden;}
+.bp-header{background:linear-gradient(135deg,rgba(30,144,255,.12),rgba(30,144,255,.04));padding:24px 28px;border-bottom:1px solid var(--b1);font-family:'Unbounded',sans-serif;font-weight:700;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--blue3);}
+.bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b2);}
+.bp-item{background:var(--card);padding:28px 24px;position:relative;overflow:hidden;}
+.bp-item::after{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(30,144,255,.08),transparent);}
+.bp-val{font-family:'Unbounded',sans-serif;font-weight:900;font-size:36px;line-height:1;letter-spacing:-2px;background:linear-gradient(135deg,var(--blue3),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.bp-val.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.bp-desc{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6;}
+
+/* Markets */
+.mkts{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:3px;}
+.mkt{background:var(--card);padding:18px 16px;display:flex;flex-direction:column;gap:5px;cursor:none;transition:background .3s;border-bottom:2px solid transparent;}
+.mkt:hover{background:rgba(30,144,255,.05);border-color:var(--blue);}
+.mkt-flag{font-size:20px;}
+.mkt-name{font-family:'Unbounded',sans-serif;font-weight:600;font-size:12px;}
+.mkt-desc{font-size:11px;color:var(--muted);}
+
+/* ── CONTACT ── */
+.contact-sec{background:var(--bg2);position:relative;overflow:hidden;}
+.contact-glow{position:absolute;inset:0;background:radial-gradient(ellipse 900px 600px at 50% 100%,rgba(30,144,255,.06),transparent);}
+.contact-inner{position:relative;z-index:2;max-width:900px;margin:0 auto;}
+.contact-split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+
+.contact-left{}
+.contact-h{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(38px,4vw,60px);line-height:.95;letter-spacing:-2px;margin-bottom:24px;}
+.contact-h .blue-stroke{display:block;-webkit-text-stroke:1.5px var(--blue);color:transparent;}
+.contact-sub{font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:40px;}
+
+/* Contact cards */
+.contact-cards{display:flex;flex-direction:column;gap:12px;}
+.ccard{display:flex;align-items:center;gap:18px;padding:20px 24px;background:var(--card);border:1px solid var(--b1);text-decoration:none;color:var(--text);cursor:none;transition:all .35s;position:relative;overflow:hidden;}
+.ccard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);transform:scaleY(0);transform-origin:bottom;transition:transform .35s;}
+.ccard:hover{background:var(--card2);border-color:var(--b3);transform:translateX(6px);}
+.ccard:hover::before{transform:scaleY(1);}
+.ccard:hover .ccard-arrow{opacity:1;transform:translateX(4px);}
+.ccard-icon{font-size:22px;flex-shrink:0;width:44px;height:44px;background:rgba(30,144,255,.1);border:1px solid var(--b3);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.ccard-info{flex:1;}
+.ccard-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-family:'Unbounded',sans-serif;margin-bottom:3px;}
+.ccard-value{font-size:14px;color:var(--text);font-weight:400;}
+.ccard-arrow{font-size:18px;color:var(--blue);opacity:0;transition:all .3s;margin-left:auto;}
+
+/* Right side — why hire */
+.why-panel{background:var(--card);border:1px solid var(--b1);border-top:2px solid var(--blue);}
+.why-header{padding:24px 28px;border-bottom:1px solid var(--b1);font-family:'Unbounded',sans-serif;font-weight:700;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--blue3);}
+.why-list{padding:24px 28px;display:flex;flex-direction:column;gap:0;}
+.why-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--b2);}
+.why-item:last-child{border-bottom:none;}
+.why-check{width:22px;height:22px;background:rgba(30,144,255,.15);border:1px solid var(--b3);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px;}
+.why-text{font-size:13px;line-height:1.7;color:rgba(238,242,247,.75);}
+.why-text strong{color:var(--blue3);font-weight:500;}
+
+/* FOOTER */
+footer{padding:24px 64px;border-top:1px solid var(--b1);display:flex;justify-content:space-between;align-items:center;background:var(--bg);}
+.ft{font-size:11px;color:var(--muted);letter-spacing:1px;}
+.ft-blue{color:var(--blue3);}
+.ft-gold{color:var(--gold);}
+
+/* SCROLL REVEAL */
+.rev{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease;}
+.rev.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+/* RESPONSIVE */
+@media(max-width:1020px){
+  nav{padding:16px 24px;}.nav-links{display:none;}
+  .hero{padding:100px 24px 60px;}.hero-inner{flex-direction:column;}
+  .hero-right{display:none;}
+  .sec{padding:80px 24px;}
+  .results-grid,.skills-layout{grid-template-columns:1fr;}
+  .cred-strip{grid-template-columns:1fr 1fr;}
+  .contact-split{grid-template-columns:1fr;}
+  .summary-bar{flex-direction:column;gap:24px;}
+  footer{padding:20px 24px;flex-direction:column;gap:8px;text-align:center;}
+  .hero-stats{flex-wrap:wrap;}.h-stat{padding:16px 20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo">AK.</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#results">Results</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-btn">Hire Me</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        <span class="badge-txt">Available for New Projects</span>
+      </div>
+
+      <h1 class="hero-h1">
+        <span class="filled">Ahmed</span>
+        <span class="blue-out">Kafas</span>
+      </h1>
+
+      <div class="hero-roles">
+        <span class="role-pill">Performance Media Buyer</span>
+        <span class="role-pill">Growth Marketer</span>
+        <span class="role-pill">Meta · TikTok · Google</span>
+      </div>
+
+      <p class="hero-desc">
+        I don't just run ads — I build <strong>growth engines</strong>.<br>
+        3+ years turning budgets into <span class="gold">measurable results</span> across Egypt & Saudi Arabia.<br>
+        Every campaign I run has one goal: <strong>maximum ROI</strong>.
+      </p>
+
+      <div class="hero-stats">
+        <div class="h-stat"><span class="h-stat-val">3+</span><span class="h-stat-lbl">Years Exp.</span></div>
+        <div class="h-stat"><span class="h-stat-val gold">5.42x</span><span class="h-stat-lbl">Top ROAS</span></div>
+        <div class="h-stat"><span class="h-stat-val">10+</span><span class="h-stat-lbl">Industries</span></div>
+        <div class="h-stat"><span class="h-stat-val">EG+SA</span><span class="h-stat-lbl">Markets</span></div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#contact" class="cta-main">Work With Me →</a>
+        <a href="#results" class="cta-sec">See Real Results</a>
+      </div>
+    </div>
+
+    <!-- PHOTO -->
+    <div class="hero-right">
+      <div class="photo-outer">
+        <div class="photo-ring photo-ring1"></div>
+        <div class="photo-ring photo-ring2"></div>
+
+        <div class="photo-frame">
+          <!-- ★★★ REPLACE: swap the img src with your photo path ★★★ -->
+          <!-- To add your photo: change "YOUR_PHOTO.jpg" to your actual filename -->
+          <!-- Example: src="ahmed-photo.jpg"  — put the photo in the same folder as this HTML file -->
+          <div class="photo-placeholder">
+            <div class="photo-placeholder-icon">📷</div>
+            <div class="photo-placeholder-txt"><img src="img/SNI_4319.jpg" alt=""><br><br>Replace this div with:<br>&lt;img src="your-photo.jpg"&gt;</div>
+          </div>
+          <div class="photo-replace-hint">← Replace with your photo</div>
+
+          <div class="photo-corner tl"></div>
+          <div class="photo-corner tr"></div>
+          <div class="photo-corner bl"></div>
+          <div class="photo-corner br"></div>
+        </div>
+
+        <div class="photo-chip-bottom">
+          <div class="pchip blue">📍 Damietta, EG</div>
+          <div class="pchip gold">Open to Work ✓</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item">Meta Ads <span class="tsep">✦</span></div>
+    <div class="ticker-item">TikTok Ads <span class="tsep">✦</span></div>
+    <div class="ticker-item">Google Ads <span class="tsep">✦</span></div>
+    <div class="ticker-item">Full-Funnel Strategy <span class="tsep">✦</span></div>
+    <div class="ticker-item">5.42x ROAS <span class="tsep">✦</span></div>
+    <div class="ticker-item">Saudi Market 🇸🇦 <span class="tsep">✦</span></div>
+    <div class="ticker-item">268 Sales · One Campaign <span class="tsep">✦</span></div>
+    <div class="ticker-item">Lead Generation <span class="tsep">✦</span></div>
+    <div class="ticker-item">Conversion Optimization <span class="tsep">✦</span></div>
+    <div class="ticker-item">Meta Ads <span class="tsep">✦</span></div>
+    <div class="ticker-item">TikTok Ads <span class="tsep">✦</span></div>
+    <div class="ticker-item">Google Ads <span class="tsep">✦</span></div>
+    <div class="ticker-item">Full-Funnel Strategy <span class="tsep">✦</span></div>
+    <div class="ticker-item">5.42x ROAS <span class="tsep">✦</span></div>
+    <div class="ticker-item">Saudi Market 🇸🇦 <span class="tsep">✦</span></div>
+    <div class="ticker-item">268 Sales · One Campaign <span class="tsep">✦</span></div>
+    <div class="ticker-item">Lead Generation <span class="tsep">✦</span></div>
+    <div class="ticker-item">Conversion Optimization <span class="tsep">✦</span></div>
+  </div>
+</div>
+
+<!-- ══ ABOUT / CREDIBILITY ══ -->
+<section id="about" class="sec">
+  <div class="sec-head rev">
+    <div class="sec-eyebrow"><span class="sec-num">01 — About Me</span><div class="sec-line"></div></div>
+    <h2 class="sec-title">Numbers That<br><span class="dim">Prove the Work</span></h2>
+  </div>
+
+  <div class="cred-strip rev">
+    <div class="cred-item">
+      <div class="cred-icon">🎯</div>
+      <div class="cred-val">3+</div>
+      <div class="cred-lbl">Years in digital marketing — 1.5+ agency experience</div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-icon">📈</div>
+      <div class="cred-val gold">5.42x</div>
+      <div class="cred-lbl">Best ROAS achieved — Saudi e-commerce campaign</div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-icon">🏭</div>
+      <div class="cred-val">10+</div>
+      <div class="cred-lbl">Industries: e-commerce, healthcare, real estate, B2B & more</div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-icon">🌍</div>
+      <div class="cred-val">2</div>
+      <div class="cred-lbl">Active markets — Egypt & Saudi Arabia with localized strategy</div>
+    </div>
+  </div>
+
+  <div class="summary-bar rev">
+    <p class="sum-text">
+      Performance Media Buyer with <strong>3+ years</strong> of experience, including <strong>1.5+ years agency experience</strong> at P&M Marketing Agency managing campaigns across <span class="g">Meta, TikTok, and Google Ads</span>. Specialized in working with the <strong>Saudi market</strong> across healthcare, e-commerce, real estate, and retail. Currently expanding expertise in <strong>Growth Marketing</strong> with a focus on data-driven experimentation and scalable results.
+    </p>
+    <div class="sum-tags">
+      <div class="sum-tag">📧 ahmed.kafas22@gmail.com</div>
+      <div class="sum-tag">📍 Damietta, Egypt</div>
+      <div class="sum-tag">🌐 Arabic + English</div>
+      <div class="sum-tag">🏢 P&M Marketing Agency</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESULTS ══ -->
+<section id="results" class="sec sec-alt">
+  <div class="sec-head rev">
+    <div class="sec-eyebrow"><span class="sec-num">02 — Campaign Results</span><div class="sec-line"></div></div>
+    <h2 class="sec-title">Real Campaigns.<br><span class="dim">Real Numbers.</span></h2>
+    <p class="sec-sub">Every number below is from an actual campaign. No estimates, no rounding up.</p>
+  </div>
+
+  <div class="results-grid">
+
+    <!-- 1 -->
+    <div class="rcard active rev">
+      <div class="rcard-top-bar"></div>
+      <div class="rcard-img">
+        <img src="img/كوب وفتيلة - سعودى.png" alt="Saudi ROAS Campaign">
+        <div class="rcard-img-fade"></div>
+        <div class="img-pill"><div class="ip-dot"></div><div class="ip-txt">Meta · Saudi Arabia 🇸🇦</div></div>
+        <div class="img-kpi"><div class="img-kpi-val">5.42x</div><span class="img-kpi-lbl">ROAS</span></div>
+      </div>
+      <div class="rcard-body">
+        <div class="rcard-cat"><span class="rcat-tag gold-t">Best Performance</span><span class="rcat-ind">E-commerce · KSA</span></div>
+        <div class="rcard-title">Every 1 SAR Invested Returned 5.42 SAR</div>
+        <div class="win-box"><strong>🏆 The Win:</strong> Achieved a 5.42x ROAS with 37 purchases at just 55 SAR each — a localized Saudi strategy that turned a modest budget into outstanding returns.</div>
+        <div class="mets">
+          <div class="met"><div class="met-v g">5.42x</div><div class="met-k">ROAS</div></div>
+          <div class="met"><div class="met-v">37</div><div class="met-k">Purchases</div></div>
+          <div class="met"><div class="met-v">55 SAR</div><div class="met-k">Cost/Sale</div></div>
+        </div>
+        <div class="rcard-foot">Meta Ads — Saudi Market Catalog Campaign</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="rcard active rev d1">
+      <div class="rcard-top-bar"></div>
+      <div class="rcard-img">
+        <img src="img/كوب وفتيلة - كونفرجن.png" alt="E-commerce Catalog Egypt">
+        <div class="rcard-img-fade"></div>
+        <div class="img-pill"><div class="ip-dot"></div><div class="ip-txt">Meta Ads · Egypt 🇪🇬</div></div>
+        <div class="img-kpi"><div class="img-kpi-val">268</div><span class="img-kpi-lbl">Sales</span></div>
+      </div>
+      <div class="rcard-body">
+        <div class="rcard-cat"><span class="rcat-tag">E-commerce · Egypt</span><span class="rcat-ind">Catalog Campaign</span></div>
+        <div class="rcard-title">268 Real Sales — 5,225 Add-to-Carts Generated</div>
+        <div class="win-box"><strong>🏆 The Win:</strong> One catalog campaign drove 268 purchases at 68 EGP each from 230K impressions — a full-funnel execution that proves conversion strategy, not just traffic.</div>
+        <div class="mets">
+          <div class="met"><div class="met-v">268</div><div class="met-k">Purchases</div></div>
+          <div class="met"><div class="met-v">68 EGP</div><div class="met-k">Cost/Sale</div></div>
+          <div class="met"><div class="met-v">5,225</div><div class="met-k">Add to Cart</div></div>
+        </div>
+        <div class="rcard-foot">Meta Ads — Catalog Sales · Egypt</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="rcard rev d2">
+      <div class="rcard-top-bar"></div>
+      <div class="rcard-img">
+        <img src="img/أثاث - ذوات  تيكتوك .png" alt="Furniture TikTok Awareness">
+        <div class="rcard-img-fade"></div>
+        <div class="img-pill"><div class="ip-dot"></div><div class="ip-txt">TikTok Ads · Egypt</div></div>
+        <div class="img-kpi"><div class="img-kpi-val">1.15M</div><span class="img-kpi-lbl">Impressions</span></div>
+      </div>
+      <div class="rcard-body">
+        <div class="rcard-cat"><span class="rcat-tag">Furniture · Egypt</span><span class="rcat-ind">Brand Awareness</span></div>
+        <div class="rcard-title">1.15 Million Impressions — CPM Only 8.56 EGP</div>
+        <div class="win-box"><strong>🏆 The Win:</strong> Reached 467K unique people at a CPM of 8.56 EGP — one of the most cost-efficient awareness campaigns possible on TikTok.</div>
+        <div class="mets">
+          <div class="met"><div class="met-v">1.15M</div><div class="met-k">Impressions</div></div>
+          <div class="met"><div class="met-v">467K</div><div class="met-k">Reach</div></div>
+          <div class="met"><div class="met-v g">8.56 EGP</div><div class="met-k">CPM</div></div>
+        </div>
+        <div class="rcard-foot">TikTok Ads — Video Views Campaign</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="rcard rev">
+      <div class="rcard-top-bar"></div>
+      <div class="rcard-img">
+        <img src="img/شولح - مجال طبي.png" alt="Healthcare Leads">
+        <div class="rcard-img-fade"></div>
+        <div class="img-pill"><div class="ip-dot"></div><div class="ip-txt">Healthcare · Meta Ads</div></div>
+        <div class="img-kpi"><div class="img-kpi-val">3,941</div><span class="img-kpi-lbl">Leads</span></div>
+      </div>
+      <div class="rcard-body">
+        <div class="rcard-cat"><span class="rcat-tag">Healthcare · Egypt</span><span class="rcat-ind">13 Campaigns</span></div>
+        <div class="rcard-title">3,941 Patient Leads — Consistent Results Over 13 Campaigns</div>
+        <div class="win-box"><strong>🏆 The Win:</strong> Long-term healthcare lead generation with 560K+ reach and consistent CPL. This proves campaign management at scale — not just one-off wins.</div>
+        <div class="mets">
+          <div class="met"><div class="met-v">3,941</div><div class="met-k">Leads</div></div>
+          <div class="met"><div class="met-v">560K</div><div class="met-k">Reach</div></div>
+          <div class="met"><div class="met-v">1.25M</div><div class="met-k">Impressions</div></div>
+        </div>
+        <div class="rcard-foot">Meta Ads — Messaging Conversations</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="rcard rev d1">
+      <div class="rcard-top-bar"></div>
+      <div class="rcard-img">
+        <img src="img/مراكش كونفرجن.png" alt="marrakesh conversions">
+        <div class="rcard-img-fade"></div>
+        <div class="img-pill"><div class="ip-dot"></div><div class="ip-txt">E-commerce · Meta</div></div>
+        <div class="img-kpi"><div class="img-kpi-val">41.6K</div><span class="img-kpi-lbl">Engagements</span></div>
+      </div>
+      <div class="rcard-body">
+        <div class="rcard-cat"><span class="rcat-tag">E-commerce · Egypt</span><span class="rcat-ind">Marrakesh Brand</span></div>
+        <div class="rcard-title">+ 600 Purchase </div>
+        <div class="win-box"><strong>🏆 The Win:</strong> Built a strong digital presence for a E-commerce firm — 94K reach, 2.39% CTR, and 25K complete video views. B2B ads can perform too.</div>
+        <div class="mets">
+          <div class="met"><div class="met-v g">8.5x</div><div class="met-k">ROAS</div></div>
+          <div class="met"><div class="met-v">600</div><div class="met-k">Purchases</div></div>
+          <div class="met"><div class="met-v">70 EGP</div><div class="met-k">Cost/Sale</div></div>
+        </div>
+        <div class="rcard-foot">Meta Ads — CONVERSIONS</div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="rcard rev d2">
+      <div class="rcard-top-bar"></div>
+      <div class="rcard-img">
+        <img src="img/جيوتك - تصميم هندسي وانشائات .png" alt="Geotech Interior">
+        <div class="rcard-img-fade"></div>
+        <div class="img-pill"><div class="ip-dot"></div><div class="ip-txt">Interior Design · Meta</div></div>
+        <div class="img-kpi"><div class="img-kpi-val">966</div><span class="img-kpi-lbl">Leads</span></div>
+      </div>
+      <div class="rcard-body">
+        <div class="rcard-cat"><span class="rcat-tag">Interior Design · Egypt</span><span class="rcat-ind">Marrakesh Brand</span></div>
+        <div class="rcard-title">966 High-Intent Leads at Just 13.49 EGP Each</div>
+        <div class="win-box"><strong>🏆 The Win:</strong> Ultra-low CPL of 13.49 EGP for 966 direct conversations — 44K targeted people reached. Quality and quantity, both at once.</div>
+        <div class="mets">
+          <div class="met"><div class="met-v">966</div><div class="met-k">Leads</div></div>
+          <div class="met"><div class="met-v g">13.49 EGP</div><div class="met-k">Cost/Lead</div></div>
+          <div class="met"><div class="met-v">44.9K</div><div class="met-k">Reach</div></div>
+        </div>
+        <div class="rcard-foot">Meta Ads — Messaging Objective</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SKILLS ══ -->
+<section id="skills" class="sec">
+  <div class="sec-head rev">
+    <div class="sec-eyebrow"><span class="sec-num">03 — Skills & Expertise</span><div class="sec-line"></div></div>
+    <h2 class="sec-title">What I <span class="dim">Bring to Every Campaign</span></h2>
+  </div>
+
+  <div class="skills-layout">
+    <div>
+      <div class="sk-group rev">
+        <div class="sk-title">Advertising Platforms</div>
+        <div class="sk-pills">
+          <div class="pill">Meta Ads</div><div class="pill">TikTok Ads</div><div class="pill">Google Ads</div>
+          <div class="pill">Snapchat Ads</div><div class="pill">LinkedIn Ads</div><div class="pill">X (Twitter) Ads</div>
+        </div>
+      </div>
+      <div class="sk-group rev d1">
+        <div class="sk-title">Strategy & Growth</div>
+        <div class="sk-pills">
+          <div class="pill">Full-Funnel Strategy</div><div class="pill">Audience Segmentation</div>
+          <div class="pill">Creative Testing</div><div class="pill">A/B Testing</div>
+          <div class="pill">Campaign Optimization</div><div class="pill">Growth Marketing</div>
+          <div class="pill">Customer Journey</div><div class="pill">ROAS Scaling</div>
+        </div>
+      </div>
+      <div class="sk-group rev d2">
+        <div class="sk-title">Analytics & Tools</div>
+        <div class="sk-pills">
+          <div class="pill">Google Analytics 4</div><div class="pill">Google Tag Manager</div>
+          <div class="pill">Canva</div><div class="pill">CapCut</div><div class="pill">Photoshop</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev d1">
+      <div class="big-panel">
+        <div class="bp-header">Performance Snapshot</div>
+        <div class="bp-grid">
+          <div class="bp-item"><div class="bp-val">3+</div><div class="bp-desc">Years digital marketing — 1.5+ agency experience</div></div>
+          <div class="bp-item"><div class="bp-val gold">5.42x</div><div class="bp-desc">Best ROAS on a single campaign</div></div>
+          <div class="bp-item"><div class="bp-val">10+</div><div class="bp-desc">Industries served across 2 countries</div></div>
+          <div class="bp-item"><div class="bp-val gold">3,941</div><div class="bp-desc">Leads generated in healthcare alone</div></div>
+        </div>
+      </div>
+
+      <div style="margin:20px 0 14px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);font-family:'Unbounded',sans-serif;font-weight:400;display:flex;align-items:center;gap:10px;">
+        Markets & Industries
+        <span style="flex:1;height:1px;background:linear-gradient(90deg,var(--b3),transparent);"></span>
+      </div>
+      <div class="mkts">
+        <div class="mkt"><div class="mkt-flag">🇪🇬</div><div class="mkt-name">Egypt</div><div class="mkt-desc">Local campaigns</div></div>
+        <div class="mkt"><div class="mkt-flag">🇸🇦</div><div class="mkt-name">Saudi Arabia</div><div class="mkt-desc">KSA strategies</div></div>
+        <div class="mkt"><div class="mkt-flag">🏥</div><div class="mkt-name">Healthcare</div><div class="mkt-desc">Patient leads</div></div>
+        <div class="mkt"><div class="mkt-flag">🛍️</div><div class="mkt-name">E-commerce</div><div class="mkt-desc">Sales & ROAS</div></div>
+        <div class="mkt"><div class="mkt-flag">🏢</div><div class="mkt-name">Real Estate</div><div class="mkt-desc">Lead gen</div></div>
+        <div class="mkt"><div class="mkt-flag">🛋️</div><div class="mkt-name">Interior</div><div class="mkt-desc">Awareness</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="sec sec-alt contact-sec">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div class="contact-split">
+
+      <div class="contact-left rev">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+          <div style="width:32px;height:1px;background:var(--blue);opacity:.5;"></div>
+          <span style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--blue);font-family:'Unbounded',sans-serif;font-weight:400;">04 — Let's Connect</span>
+        </div>
+        <h2 class="contact-h">
+          Ready to<br>
+          <span class="blue-stroke">Scale Up?</span>
+        </h2>
+        <p class="contact-sub">Got a brand that needs real results? Let's build a campaign strategy that converts — not just clicks.</p>
+
+        <div class="contact-cards">
+          <a href="https://wa.me/201060264557" target="_blank" class="ccard">
+            <div class="ccard-icon">💬</div>
+            <div class="ccard-info">
+              <div class="ccard-label">WhatsApp</div>
+              <div class="ccard-value">+20 106 026 4557</div>
+            </div>
+            <div class="ccard-arrow">→</div>
+          </a>
+          <a href="mailto:ahmed.kafas22@gmail.com" class="ccard">
+            <div class="ccard-icon">✉️</div>
+            <div class="ccard-info">
+              <div class="ccard-label">Email</div>
+              <div class="ccard-value">ahmed.kafas22@gmail.com</div>
+            </div>
+            <div class="ccard-arrow">→</div>
+          </a>
+          <a href="YOUR_LINKEDIN_URL_HERE" target="_blank" class="ccard">
+            <div class="ccard-icon">💼</div>
+            <div class="ccard-info">
+              <div class="ccard-label">LinkedIn</div>
+              <div class="ccard-value">Ahmed Kafas</div>
+            </div>
+            <div class="ccard-arrow">→</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Why hire panel -->
+      <div class="rev d2">
+        <div class="why-panel">
+          <div class="why-header">Why Work With Me?</div>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div class="why-text"><strong>Data-driven decisions</strong> — every optimization is based on real numbers, not guesses or feelings.</div>
+            </div>
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div class="why-text"><strong>Multi-platform expertise</strong> — Meta, TikTok, Google, Snapchat. One strategist covering all channels.</div>
+            </div>
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div class="why-text"><strong>Cross-border experience</strong> — localized strategies for both the Egyptian and Saudi markets.</div>
+            </div>
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div class="why-text"><strong>Full-funnel thinking</strong> — from awareness to conversion, I manage the entire customer journey.</div>
+            </div>
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div class="why-text"><strong>Proven results</strong> — 5.42x ROAS, 3,941 leads, 1.15M impressions. The numbers speak.</div>
+            </div>
+            <div class="why-item">
+              <div class="why-check">✓</div>
+              <div class="why-text"><strong>Always optimizing</strong> — campaigns don't sleep, and neither does the analysis. Continuous improvement is built in.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">© 2025 <span class="ft-blue">Ahmed Kafas</span> — Performance Media Buyer</div>
+  <div class="ft">Damietta, Egypt 🇪🇬 · <span class="ft-gold">ahmed.kafas22@gmail.com</span></div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.rcard,.pill,.mkt,.cred-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='rgba(30,144,255,.7)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(30,144,255,.45)';});
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),i*75);});
+},{threshold:.07});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
